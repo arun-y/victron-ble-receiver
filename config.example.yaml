@@ -1,0 +1,31 @@
+# Copy this file to config.yaml and update the values for your system.
+#
+# Get each Victron advertisement key from VictronConnect:
+# Settings -> Product info -> Instant Readout via Bluetooth -> Show.
+
+log_level: INFO
+
+mqtt:
+  host: homeassistant.local
+  port: 1883
+  username: ${MQTT_USERNAME:-}
+  password: ${MQTT_PASSWORD:-}
+  client_id: victron-ble-receiver
+  base_topic: victron_ble
+  tls: false
+
+home_assistant:
+  discovery: true
+  discovery_prefix: homeassistant
+  expire_after_seconds: 300
+
+scan:
+  # Linux BlueZ adapter name. Leave empty to use the default adapter.
+  adapter:
+  deduplicate_cache_size: 1000
+
+devices:
+  - name: SmartSolar MPPT
+    address: AA:BB:CC:DD:EE:FF
+    advertisement_key: ${VICTRON_SMARTSOLAR_KEY}
+
