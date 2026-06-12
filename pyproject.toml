@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "victron-ble-receiver"
+version = "0.1.0"
+description = "Bridge Victron Energy Instant Readout BLE advertisements to MQTT and Home Assistant."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "bleak",
+  "paho-mqtt",
+  "PyYAML",
+  "victron_ble",
+]
+
+[project.scripts]
+victron-ble-receiver = "victron_ble_receiver.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
